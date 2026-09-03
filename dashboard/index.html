@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadPulse AI — B2B Lead Signal Dashboard (Tunisia)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(23, 31, 48, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #3b82f6;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-title h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .btn-run {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-run:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .metric-card .title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card .value {
+            font-size: 1.85rem;
+            font-weight: 700;
+        }
+
+        .filter-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        select, input[type="range"] {
+            background: #1e293b;
+            color: white;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .lead-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .lead-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .lead-card.relevant {
+            border-left: 4px solid var(--accent);
+        }
+
+        .lead-card.irrelevant {
+            border-left: 4px solid var(--danger);
+            opacity: 0.7;
+        }
+
+        .lead-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .company-title h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .company-meta {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .badge {
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge.red {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .description {
+            font-size: 0.925rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .reason-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .draft-box {
+            background: #0f172a;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .draft-box header {
+            border-bottom: none;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #60a5fa;
+        }
+
+        .draft-text {
+            font-family: monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: #e2e8f0;
+        }
+
+        .btn-copy {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .btn-copy:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-title">
+                <h1>⚡ LeadPulse AI</h1>
+                <span class="tagline">B2B Hiring Signal & Lead Scoring Dashboard (Tunisia)</span>
+            </div>
+            <button class="btn-run" onclick="fetchLeads()">🔄 Run Live Pipeline</button>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="title">Total Scraped Signals</div>
+                <div class="value" id="stat-total">4</div>
+            </div>
+            <div class="metric-card">
+                <div class="title">Relevant B2B Leads</div>
+                <div class="value" id="stat-relevant" style="color: #34d399;">3</div>
+            </div>
+            <div class="metric-card">
+                <div class="title">Match Rate</div>
+                <div class="value" id="stat-rate" style="color: #60a5fa;">75%</div>
+            </div>
+            <div class="metric-card">
+                <div class="title">Active Region</div>
+                <div class="value">Tunisia 🇹🇳</div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Filter City:</label>
+                <select id="filter-city" onchange="renderLeads()">
+                    <option value="ALL">All Cities</option>
+                    <option value="Tunis">Tunis</option>
+                    <option value="Sousse">Sousse</option>
+                    <option value="Sfax">Sfax</option>
+                    <option value="Ariana">Ariana</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Filter Status:</label>
+                <select id="filter-status" onchange="renderLeads()">
+                    <option value="RELEVANT">Relevant Only (Score ≥ 0.7)</option>
+                    <option value="ALL">Show All Listings</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="lead-container" class="lead-list">
+            <div class="loading">Loading evaluated leads from LeadPulse AI pipeline...</div>
+        </div>
+    </div>
+
+    <script>
+        let allLeads = [];
+
+        async function fetchLeads() {
+            const container = document.getElementById('lead-container');
+            container.innerHTML = '<div class="loading">⚡ Running Scraper & AI Agent pipeline... Please wait...</div>';
+            
+            try {
+                const response = await fetch('/api/leads');
+                allLeads = await response.json();
+                renderLeads();
+            } catch (err) {
+                container.innerHTML = `<div class="loading" style="color: var(--danger);">Error connecting to LeadPulse backend: ${err}</div>`;
+            }
+        }
+
+        function renderLeads() {
+            const container = document.getElementById('lead-container');
+            const cityFilter = document.getElementById('filter-city').value;
+            const statusFilter = document.getElementById('filter-status').value;
+
+            let filtered = allLeads.filter(item => {
+                if (statusFilter === 'RELEVANT' && !item.relevant) return false;
+                if (cityFilter !== 'ALL' && !item.location.toLowerCase().includes(cityFilter.toLowerCase())) return false;
+                return true;
+            });
+
+            // Update Stats
+            document.getElementById('stat-total').innerText = allLeads.length;
+            const relCount = allLeads.filter(l => l.relevant).length;
+            document.getElementById('stat-relevant').innerText = relCount;
+            document.getElementById('stat-rate').innerText = allLeads.length ? Math.round((relCount / allLeads.length) * 100) + '%' : '0%';
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="loading">No leads match the selected filter options.</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="lead-card ${item.relevant ? 'relevant' : 'irrelevant'}">
+                    <div class="lead-header">
+                        <div class="company-title">
+                            <h3>${item.title}</h3>
+                            <div class="company-meta">🏢 <strong>${item.company}</strong> | 📍 ${item.location} | 📅 ${item.date_posted}</div>
+                        </div>
+                        <span class="badge ${item.relevant ? 'green' : 'red'}">
+                            ${item.relevant ? '🟢 RELEVANT (Score: ' + (item.score * 100) + '%)' : '🔴 FILTERED'}
+                        </span>
+                    </div>
+
+                    <div class="description">${item.description}</div>
+
+                    <div class="reason-box">
+                        <strong>💡 AI Reasoning:</strong> ${item.reason}
+                    </div>
+
+                    ${item.relevant && item.draft_message ? `
+                        <div class="draft-box">
+                            <header>✍️ AI-DRAFTED OUTREACH EMAIL</header>
+                            <button class="btn-copy" onclick="navigator.clipboard.writeText(\`${item.draft_message.replace(/`/g, '\\`')}\`); alert('Outreach draft copied to clipboard!');">📋 Copy</button>
+                            <div class="draft-text">${item.draft_message}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Initial Load
+        fetchLeads();
+    </script>
+</body>
+</html>

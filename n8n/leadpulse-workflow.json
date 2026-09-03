@@ -1,0 +1,208 @@
+{
+  "name": "LeadPulse Workflow - Automated Scrape, AI Score & Telegram Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python /data/leadpulse/scraper/scrape.py --fixture /data/leadpulse/scraper/fixtures/sample_listing_page.html"
+      },
+      "id": "2",
+      "name": "Run Scraper",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse JSON output from Scraper Execute Command\nconst rawOutput = $input.first().json.stdout;\nconst listings = JSON.parse(rawOutput);\nreturn listings.map(item => ({ json: item }));"
+      },
+      "id": "3",
+      "name": "Parse Scraped Listings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python /data/leadpulse/agent/score_and_draft.py --input '{{ JSON.stringify($json) }}'"
+      },
+      "id": "4",
+      "name": "AI Score & Draft Agent",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI Agent Evaluated Output\nconst rawAgentOutput = $input.first().json.stdout;\nconst evaluated = JSON.parse(rawAgentOutput);\nreturn evaluated.map(item => ({ json: item }));"
+      },
+      "id": "5",
+      "name": "Parse AI Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.relevant }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "6",
+      "name": "IF Relevant Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $env.TELEGRAM_CHAT_ID }}\",\n  \"text\": \"🔥 *LeadPulse Alert: High Relevance Lead Detected!*\\n\\n📌 *Title:* {{ $json.title }}\\n🏢 *Company:* {{ $json.company }}\\n🎯 *Score:* {{ $json.score }}\\n💡 *Reason:* {{ $json.reason }}\\n🔗 *Link:* {{ $json.link }}\\n\\n✍️ *Draft Outreach Message:*\\n\\\"{{ $json.draft_message }}\\\"\",\n  \"parse_mode\": \"Markdown\"\n}"
+      },
+      "id": "7",
+      "name": "Send Telegram Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1600,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "fileName": "/data/leadpulse/logs/processed_listings.json",
+        "fileContent": "={{ JSON.stringify($json) + '\\n' }}"
+      },
+      "id": "8",
+      "name": "Log Channel Fallback (JSON File)",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        420
+      ],
+      "notes": "# TODO: swap for Google Sheets / Airtable API node when expanding beyond MVP"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Scraper": {
+      "main": [
+        [
+          {
+            "node": "Parse Scraped Listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Scraped Listings": {
+      "main": [
+        [
+          {
+            "node": "AI Score & Draft Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Score & Draft Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Output": {
+      "main": [
+        [
+          {
+            "node": "IF Relevant Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Relevant Lead": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Channel Fallback (JSON File)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
