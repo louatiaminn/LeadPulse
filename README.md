@@ -1,6 +1,6 @@
-# ⚡ LeadPulse — Automated AI Lead Signal Pipeline
+# ⚡ LeadPulse ,  Automated AI Lead Signal Pipeline
 
-LeadPulse is an automated vertical slice pipeline that scrapes lead/hiring signals from job boards and public search listings, evaluates their business relevance using an AI agent backed by vector memory (ChromaDB), drafts personalized outreach messages, and routes results out via Telegram alerts or local log fallbacks — orchestrated seamlessly with n8n.
+LeadPulse is an automated vertical slice pipeline that scrapes lead/hiring signals from job boards and public search listings, evaluates their business relevance using an AI agent backed by vector memory (ChromaDB), drafts personalized outreach messages, and routes results out via Telegram alerts or local log fallbacks ,  orchestrated seamlessly with n8n.
 
 ---
 
@@ -54,7 +54,7 @@ leadpulse/
 
 ```bash
 # Clone or navigate to the project directory
-cd C:\Users\louet\Desktop\leadpulse
+cd leadpulse
 
 # Create & activate a virtual environment
 python -m venv venv
