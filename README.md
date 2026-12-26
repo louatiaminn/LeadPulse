@@ -92,7 +92,7 @@ silently loading the wrong company.
 | Provider | Source spec | Hosted URL examples |
 | --- | --- | --- |
 | Greenhouse | `greenhouse:figma` | `boards.greenhouse.io/figma`, `job-boards.greenhouse.io/figma/jobs/123` |
-| Lever | `lever:spotify` | `jobs.lever.co/spotify` |
+| Lever | `lever:boardintelligence` | `jobs.lever.co/boardintelligence` |
 | Lever EU | `lever-eu:company` | `jobs.eu.lever.co/company` |
 | Ashby | `ashby:linear` | `jobs.ashbyhq.com/linear` |
 | Workable | `workable:huggingface` | `apply.workable.com/huggingface` |
@@ -105,7 +105,7 @@ python -m leadpulse.cli run \
   --icp examples/icp-global.json \
   --source greenhouse:figma \
   --source ashby:linear \
-  --source https://jobs.lever.co/spotify \
+  --source https://jobs.lever.co/boardintelligence \
   --max-jobs-per-source 50 \
   --ats-language en \
   --out out
