@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadpulse"
+version = "2.0.0"
+description = "Hiring-signal lead scoring with evidence, memory, and approval-gated enrichment planning"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+semantic = ["chromadb>=0.4.24"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+leadpulse = "leadpulse.cli:main"
+
+[tool.setuptools]
+packages = ["leadpulse"]

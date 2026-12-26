@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample hiring feed</title>
+    <link>https://example.com/feed</link>
+    <description>Sample data for the LeadPulse demo. Companies are fictional.</description>
+    <item>
+      <title>Automation Engineer at FlowDesk (sample)</title>
+      <link>https://example.com/jobs/flowdesk-automation</link>
+      <description>We are hiring an automation engineer. Python, API integration and chatbot workflows for a SaaS support product. Fully remote.</description>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 GMT</pubDate>
+      <category>saas</category>
+    </item>
+    <item>
+      <title>Office Manager at City Clinic (sample)</title>
+      <link>https://example.com/jobs/city-clinic-office</link>
+      <description>Office manager for scheduling and front desk work. On site.</description>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+      <category>healthcare</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,51 @@
+{
+  "company_sizes": [
+    "11-50",
+    "51-200"
+  ],
+  "company_stages": [
+    "seed",
+    "series a",
+    "series b"
+  ],
+  "exclusions": [
+    "unpaid",
+    "commission only",
+    "security clearance"
+  ],
+  "industries": [
+    "saas",
+    "fintech",
+    "healthtech",
+    "logistics"
+  ],
+  "keywords": [
+    "llm",
+    "rag",
+    "python",
+    "fastapi",
+    "automation",
+    "chatbot",
+    "document processing",
+    "api integration"
+  ],
+  "locations": [],
+  "max_age_days": 45,
+  "max_enrichment_budget_usd": 1.0,
+  "max_enrichment_calls": 10,
+  "minimum_score": 55,
+  "name": "AI automation services, global remote",
+  "offer": "production AI backends, RAG search and workflow automation",
+  "remote_policy": "remote_preferred",
+  "roles": [
+    "ai engineer",
+    "backend developer",
+    "automation engineer",
+    "data engineer",
+    "head of operations"
+  ],
+  "sender_name": "",
+  "sender_role": "AI backend developer",
+  "language": "auto",
+  "memory_retention_days": 180
+}

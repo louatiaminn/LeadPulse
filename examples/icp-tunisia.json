@@ -1,0 +1,42 @@
+{
+  "company_sizes": [],
+  "company_stages": [],
+  "exclusions": [
+    "unpaid",
+    "commission only"
+  ],
+  "industries": [
+    "saas",
+    "fintech"
+  ],
+  "keywords": [
+    "llm",
+    "rag",
+    "python",
+    "fastapi",
+    "automation"
+  ],
+  "locations": [
+    "tunis",
+    "tunisia",
+    "ariana",
+    "sousse",
+    "remote"
+  ],
+  "max_age_days": 45,
+  "max_enrichment_budget_usd": 1.0,
+  "max_enrichment_calls": 10,
+  "minimum_score": 55,
+  "name": "Example profile: Tunisia and remote from Tunisia",
+  "offer": "AI backends and workflow automation",
+  "remote_policy": "remote_preferred",
+  "roles": [
+    "ai engineer",
+    "backend developer",
+    "python developer"
+  ],
+  "sender_name": "",
+  "sender_role": "AI backend developer",
+  "language": "auto",
+  "memory_retention_days": 180
+}

@@ -1,0 +1,39 @@
+{
+  "company_sizes": [
+    "11-50",
+    "51-200"
+  ],
+  "company_stages": [
+    "seed",
+    "series a"
+  ],
+  "exclusions": [
+    "unpaid",
+    "commission only"
+  ],
+  "industries": [
+    "saas"
+  ],
+  "keywords": [
+    "llm",
+    "rag",
+    "python",
+    "automation"
+  ],
+  "locations": [],
+  "max_age_days": 45,
+  "max_enrichment_budget_usd": 1.0,
+  "max_enrichment_calls": 10,
+  "minimum_score": 55,
+  "name": "Describe the buyer profile in one line",
+  "offer": "what the buyer sells, in one line",
+  "remote_policy": "remote_preferred",
+  "roles": [
+    "ai engineer",
+    "backend developer"
+  ],
+  "sender_name": "Buyer name",
+  "sender_role": "Buyer role",
+  "language": "auto",
+  "memory_retention_days": 180
+}
